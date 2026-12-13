@@ -18,7 +18,7 @@ contract Router {
         address tokenOut,
         uint amount
     ) public {
-        // ДОБАВЛЕНО: Сразу скейлим число с фронта до нужных нулей
+        Сразу скейлим число с фронта до нужных нулей
         uint realAmount = amount * 10 ** 12; 
 
         Pool firstPool = findPool(tokenIn, middleToken);
