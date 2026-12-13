@@ -133,21 +133,21 @@ contract Pool {
 
         if (tokenIn == address(token1)) {
             tokensOut =
-                (amount * token1.getPrice() * balanceToken2) / // ЗАМЕНЕНО: realAmount -> amount
+                (amount * token1.getPrice() * balanceToken2) /
                 (token2.getPrice() * balanceToken1);
 
             require(balanceToken2 >= tokensOut, "not enough liquidity");
 
-            token1.transferFrom(user, address(this), amount); // ЗАМЕНЕНО: realAmount -> amount
+            token1.transferFrom(user, address(this), amount); 
             token2.transfer(recipient, tokensOut);
         } else {
             tokensOut =
-                (amount * token2.getPrice() * balanceToken1) / // ЗАМЕНЕНО: realAmount -> amount
+                (amount * token2.getPrice() * balanceToken1) /
                 (token1.getPrice() * balanceToken2);
 
             require(balanceToken1 >= tokensOut, "not enough liquidity");
 
-            token2.transferFrom(user, address(this), amount); // ЗАМЕНЕНО: realAmount -> amount
+            token2.transferFrom(user, address(this), amount); 
             token1.transfer(recipient, tokensOut);
         }
 
